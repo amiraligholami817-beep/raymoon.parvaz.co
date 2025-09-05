@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>رزرو - Raimon Travel</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <!-- Persian Date libraries -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/css/persian-datepicker.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/persian-date/dist/persian-date.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/persian-datepicker@1.2.0/dist/js/persian-datepicker.min.js"></script>
+</head>
+<body class="reservation-page">
+  <div class="header container"><h1>فرآیند رزرو</h1></div>
+  <main class="container">
+    <div class="card" style="margin-bottom:12px">
+      <strong>تور انتخابی:</strong>
+      <span id="selectedTour"></span>
+    </div>
+
+    <div class="step" id="step1">
+      <h3>تعداد مسافر</h3>
+      <label>تعداد:
+        <input id="passengerCount" type="number" min="1" max="10" value="1">
+      </label><br><br>
+      <button id="toStep2" class="btn">بعدی</button>
+    </div>
+
+    <div class="step" id="step2" style="display:none">
+      <h3>اطلاعات مسافران</h3>
+      <div id="passengerWrap"></div>
+      <button class="btn" id="toStep3">بعدی</button>
+    </div>
+
+    <div class="step" id="step3" style="display:none">
+      <h3>انتخاب هتل</h3>
+      <div id="hotelList" class="hotel-grid"></div>
+      <h4 style="margin-top:12px">انتخاب تاریخ (از امروز تا ۳۰ روز آینده — نمایش به شمسی)</h4>
+      <select id="dateSelect" style="padding:8px;border-radius:8px"></select>
+
+      <div id="totalPrice" style="margin-top:12px;font-weight:700"></div>
+
+      <div style="margin-top:12px">
+        <button id="finalizeBtn" class="btn">ثبت نهایی</button>
+      </div>
+    </div>
+
+    <div class="footer"></div>
+  </main>
+  <script src="assets/reservation.js"></script>
+</body>
+</html>
